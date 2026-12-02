@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+    margin: 0;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .table-cell-edit {
+    @apply focus:outline-none focus:ring-1 focus:ring-blue-400 rounded px-1;
+  }
+
+  .status-validado {
+    @apply bg-green-100 text-green-800 border border-green-200;
+  }
+
+  .status-por-rever {
+    @apply bg-yellow-100 text-yellow-800 border border-yellow-200;
+  }
+
+  .status-conflito {
+    @apply bg-red-100 text-red-800 border border-red-200;
+  }
+
+  .status-excluido {
+    @apply bg-gray-100 text-gray-500 border border-gray-200;
+  }
+
+  .row-falta {
+    @apply bg-red-50;
+  }
+
+  .row-extra {
+    @apply bg-blue-50;
+  }
+
+  .row-ferias {
+    @apply bg-sky-50;
+  }
+
+  .row-conflito {
+    @apply bg-red-50 border-l-2 border-red-400;
+  }
+
+  .row-editado {
+    @apply border-l-2 border-yellow-400;
+  }
+
+  .row-menos-8h {
+    @apply bg-red-50 border-l-2 border-red-500;
+  }
+}

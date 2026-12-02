@@ -1,0 +1,571 @@
+{
+  "nota": "Gerado pelo código real do PontoRH v1.1.0 (calcularDia e bancoHoras). Tudo em minutos inteiros. Usar para confirmar que a vossa reimplementação dá os mesmos números.",
+  "calculoDiario": [
+    {
+      "id": "dia-normal",
+      "descricao": "Entrada 08:30, almoço 12:00–13:00, saída 17:30 → 8h certas, sem atraso nem extra.",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "17:30",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 480,
+        "faltaCalculada": 0,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "atraso-entrada",
+      "descricao": "Entrada 08:45 com tolerância de 5 min → atraso de manhã = 10 min (entrou 15 min depois do previsto: falta 15, atraso 10 por causa da tolerância).",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:45",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "17:30",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 465,
+        "faltaCalculada": 15,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 10,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 10,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": true,
+        "alertaAtraso": true,
+        "alertaPausa": false,
+        "alertaMenosHoras": true,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "almoco-longo",
+      "descricao": "Almoço 12:00–13:30 (previsto 60+5 de tolerância) → atraso de almoço = 25 min; o almoço nunca desconta do efetivo.",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:30",
+        "S2": "18:00",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 480,
+        "faltaCalculada": 0,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 25,
+        "atrasoTotal": 25,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 90,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": true,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "pausa-manha-20min",
+      "descricao": "Pausa da manhã de 20 min (permitidos 15): excesso 5 min; só os 15 permitidos contam como trabalho (efetivo 475, falta 5).",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "10:00",
+        "E2": "10:20",
+        "S2": "12:00",
+        "E3": "13:00",
+        "S3": "17:30",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 475,
+        "faltaCalculada": 5,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 20,
+        "excessoPausaManha": 5,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": true,
+        "alertaAtraso": false,
+        "alertaPausa": true,
+        "alertaMenosHoras": true,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "extra-40min",
+      "descricao": "Sai às 18:10 → excedente 40 min (≥ limiar 15) → extra 40 (todo na 1ª hora).",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "18:10",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 520,
+        "faltaCalculada": 0,
+        "extraCalculado": 40,
+        "extraPrimeiraHora": 40,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "extra-abaixo-limiar",
+      "descricao": "Excedente de 10 min (< limiar 15) → extra = 0 (efetivo 490 conta, mas não é extra).",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "17:40",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 490,
+        "faltaCalculada": 0,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "extra-130min",
+      "descricao": "Excedente de 130 min → 1ª hora = 60, restantes = 70.",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "19:40",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 610,
+        "faltaCalculada": 0,
+        "extraCalculado": 130,
+        "extraPrimeiraHora": 60,
+        "extraRestantesHoras": 70,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "falta-parcial",
+      "descricao": "Saiu às 15:00 → efetivo 5h30, falta 2h30, trabalhou menos de 8h.",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "15:00",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 330,
+        "faltaCalculada": 150,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 60,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": true,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": true,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "picagem-impar",
+      "descricao": "Só 3 picagens → o dia fica marcado como picagem incompleta; o último período sem par não conta.",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:00",
+        "E2": "13:00",
+        "S2": "",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 210,
+        "faltaCalculada": 270,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 0,
+        "picagemIncompleta": true,
+        "trabalhouMenosDe8h": true,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": true,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "sem-picagens",
+      "descricao": "Dia sem picagens (ex.: dia aberto à mão) → efetivo 0 e falta de 8h.",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "",
+        "S1": "",
+        "E2": "",
+        "S2": "",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 0,
+        "faltaCalculada": 480,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 0,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    },
+    {
+      "id": "4-picagens-almoco-curto",
+      "descricao": "Almoço de 30 min com 4 picagens: o único intervalo é o almoço (não é pausa da manhã).",
+      "schedule": {
+        "horasNormaisDia": 480,
+        "horarioEntradaPrevisto": "08:30",
+        "horarioSaidaPrevisto": "17:00",
+        "duracaoAlmocoPrevistaMin": 60,
+        "horarioInicioAlmocoPrevisto": "12:00",
+        "horarioFimAlmocoPrevisto": "13:00",
+        "toleranciaEntradaMin": 5,
+        "toleranciaRegressoAlmocoMin": 5,
+        "pausaManhaPermitidaMin": 15,
+        "limiarExtraMin": 15
+      },
+      "slots": {
+        "E1": "08:30",
+        "S1": "12:15",
+        "E2": "12:45",
+        "S2": "17:00",
+        "E3": "",
+        "S3": "",
+        "E4": "",
+        "S4": ""
+      },
+      "efetivoImportado": 0,
+      "esperado": {
+        "efetivoCalculado": 480,
+        "faltaCalculada": 0,
+        "extraCalculado": 0,
+        "extraPrimeiraHora": 0,
+        "extraRestantesHoras": 0,
+        "atrasoManha": 0,
+        "atrasoAlmoco": 0,
+        "atrasoTotal": 0,
+        "pausaManhaReal": 0,
+        "excessoPausaManha": 0,
+        "almocoReal": 30,
+        "picagemIncompleta": false,
+        "trabalhouMenosDe8h": false,
+        "alertaAtraso": false,
+        "alertaPausa": false,
+        "alertaMenosHoras": false,
+        "divergenciaEfetivo": false
+      }
+    }
+  ],
+  "bancoDeHoras": {
+    "movimentos": [
+      {
+        "employeeId": 1,
+        "data": "2026-10-05",
+        "tipo": "deposito",
+        "minutos": 90,
+        "dataRegisto": "2026-01-01T00:00:00.000Z"
+      },
+      {
+        "employeeId": 1,
+        "data": "2026-10-06",
+        "tipo": "deposito",
+        "minutos": 60,
+        "dataRegisto": "2026-01-01T00:00:00.000Z"
+      },
+      {
+        "employeeId": 1,
+        "data": "2026-10-20",
+        "tipo": "levantamento",
+        "minutos": 120,
+        "dataRegisto": "2026-01-01T00:00:00.000Z"
+      },
+      {
+        "employeeId": 1,
+        "data": "2026-11-03",
+        "tipo": "deposito",
+        "minutos": 45,
+        "dataRegisto": "2026-01-01T00:00:00.000Z",
+        "validadeAte": "2026-12-15"
+      },
+      {
+        "employeeId": 1,
+        "data": "2026-11-10",
+        "tipo": "acerto",
+        "minutos": -15,
+        "dataRegisto": "2026-01-01T00:00:00.000Z"
+      },
+      {
+        "employeeId": 1,
+        "data": "2026-11-12",
+        "tipo": "deposito",
+        "minutos": 30,
+        "dataRegisto": "2026-01-01T00:00:00.000Z",
+        "validadeAte": "2026-11-01"
+      }
+    ],
+    "esperado": {
+      "saldoTotal": 90,
+      "resumoPeriodo_26out_a_25nov": {
+        "saldoInicial": 30,
+        "entradas": 75,
+        "saidas": 15,
+        "saldoFinal": 90
+      },
+      "maxAcrescimoSemanal": 150,
+      "minutosACaducar_em_30_dias_a_partir_de_2026_11_30": 45,
+      "minutosCaducados_em_2026_11_30": 30
+    }
+  }
+}
